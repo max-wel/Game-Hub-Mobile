@@ -1,3 +1,4 @@
+import { IconMap } from "@/components/PlatformIconList";
 import apiClient from "@/services/apiClient";
 import { useEffect, useState } from "react";
 
@@ -5,6 +6,14 @@ export interface Game {
   id: number;
   name: string;
   background_image: string;
+  parent_platforms: Platform[];
+}
+
+export interface Platform {
+  platform: {
+    id: number;
+    slug: keyof typeof IconMap;
+  };
 }
 
 interface FetchGamesResponse {
