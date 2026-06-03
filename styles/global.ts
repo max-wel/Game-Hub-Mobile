@@ -7,13 +7,13 @@ export const Colors = {
     bg: "#FFF",
     bg_panel: "#fff",
     border: "#e4e4e7",
-    text: "#000",
+    fg: "#000",
   },
   dark: {
     bg: "#000",
     bg_panel: "#111111",
     border: "#27272a",
-    text: "#FFF",
+    fg: "#fafafa",
   },
 };
 
@@ -22,6 +22,7 @@ export const globalStyles = (theme: "light" | "dark") =>
     container: {
       flex: 1,
       backgroundColor: Colors[theme].bg,
+      color: Colors[theme].fg,
       paddingTop: 60,
       paddingHorizontal: 20,
     },

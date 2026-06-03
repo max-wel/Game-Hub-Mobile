@@ -1,31 +1,29 @@
-import useTheme from "@/hooks/useTheme";
-import { Colors, Theme } from "@/styles/global";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { Game } from "@/hooks/useGames";
+import { Image, Text, View } from "react-native";
+import tw from "twrnc";
 
-const GameCard = () => {
-  const { theme } = useTheme();
-  const _styles = styles(theme);
+interface Props {
+  game: Game;
+}
+
+const GameCard = ({ game }: Props) => {
   return (
-    <View style={_styles.card}>
-      <Image />
+    <View style={tw` bg-white border border-gray-300 border-solid`}>
+      <Image source={{ uri: game.background_image }} style={tw`w-auto h-50 `} />
+
       <View>
-        <Text>Animal Gamae</Text>
+        <Text
+          style={tw.style(
+            { fontFamily: "monospace",  },
+            "text-xl",
+            "font-bold",
+          )}
+        >
+          {game.name}
+        </Text>
       </View>
     </View>
   );
 };
-
-const styles = (theme: Theme) =>
-  StyleSheet.create({
-    card: {
-      display: "flex",
-      borderRadius: 13,
-      backgroundColor: Colors[theme].bg_panel,
-      borderWidth: 1,
-      borderColor: Colors[theme].border,
-      minWidth: '50%',
-      minHeight: '30%'
-    },
-  });
 
 export default GameCard;

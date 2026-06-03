@@ -1,32 +1,21 @@
-import GameCard from "@/components/GameCard";
+import GameList from "@/components/GameList";
 import useTheme from "@/hooks/useTheme";
-import { Colors, globalStyles, Theme } from "@/styles/global";
-import { StyleSheet, Text, View } from "react-native";
+import { globalStyles } from "@/styles/global";
+import { ScrollView } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import tw from "twrnc";
 
 export default function Index() {
   const { theme } = useTheme();
   const _globalStyles = globalStyles(theme);
-  const _styles = styles(theme);
+
   return (
-    <View
-      style={[
-        _globalStyles.container,
-        {
-          flex: 1,
-          // justifyContent: "center",
-          // alignItems: "center",
-        },
-      ]}
-    >
-      <GameCard />
-    </View>
+    <SafeAreaProvider>
+      <SafeAreaView style={{ flex: 1}}>
+        <ScrollView style={tw`flex-1`}>
+          <GameList />
+        </ScrollView>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
-
-const styles = (theme: Theme) =>
-  StyleSheet.create({
-    text: {
-      color: Colors[theme].text,
-      alignItems: "center",
-    },
-  });
