@@ -1,13 +1,13 @@
 import { IconMap } from "@/components/PlatformIconList";
 import apiClient from "@/services/apiClient";
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 export interface Game {
   id: number;
   name: string;
   background_image: string;
   parent_platforms: Platform[];
-  metacritic: number
+  metacritic: number;
 }
 
 export interface Platform {
@@ -23,17 +23,11 @@ interface FetchGamesResponse {
 }
 
 const useGames = () => {
-  const [games, setGames] = useState<Game[]>([]);
-
-  useEffect(() => {
-    apiClient
-      .get<FetchGamesResponse>("/games")
-      .then((res) => {
-        setGames(res.data.results);
-      })
-      .catch((err) => console.log(err.message));
-  }, []);
-  return { games };
+  return useQuery({
+    queryKey: ["games"],
+    queryFn: () =>
+      apiClient.get<FetchGamesResponse>("/games").then((res) => res.data),
+  });
 };
 
 export default useGames;
