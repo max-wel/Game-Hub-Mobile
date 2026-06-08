@@ -1,11 +1,11 @@
 import { IconMap } from "@/components/PlatformIconList";
 import apiClient from "@/services/apiClient";
-import { useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery } from "@tanstack/react-query";
 
 export interface Game {
   id: number;
   name: string;
-  background_image: string;
+  background_image: string | null;
   parent_platforms: Platform[];
   metacritic: number;
 }
@@ -19,14 +19,24 @@ export interface Platform {
 
 interface FetchGamesResponse {
   count: number;
+  next: string | null;
   results: Game[];
 }
 
 const useGames = () => {
-  return useQuery({
+  return useInfiniteQuery({
     queryKey: ["games"],
-    queryFn: () =>
-      apiClient.get<FetchGamesResponse>("/games").then((res) => res.data),
+    queryFn: ({ pageParam }) =>
+      apiClient
+        .get<FetchGamesResponse>("/games", {
+          params: {
+            page: pageParam,
+          },
+        })
+        .then((res) => res.data),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage, allPages) =>
+      lastPage.next ? allPages.length + 1 : undefined,
   });
 };
 
