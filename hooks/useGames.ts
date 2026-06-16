@@ -6,8 +6,8 @@ export interface Game {
   id: number;
   name: string;
   background_image: string | null;
-  parent_platforms: Platform[];
-  metacritic: number;
+  parent_platforms?: Platform[];
+  metacritic: number | null;
 }
 
 export interface Platform {
@@ -23,15 +23,16 @@ interface FetchGamesResponse {
   results: Game[];
 }
 
-const useGames = (genreSlug?: string) => {
+const useGames = (genreSlug?: string, searchText?: string) => {
   return useInfiniteQuery({
-    queryKey: ["games", genreSlug],
+    queryKey: ["games", genreSlug, searchText],
     queryFn: ({ pageParam }) =>
       apiClient
         .get<FetchGamesResponse>("/games", {
           params: {
             page: pageParam,
             genres: genreSlug,
+            search: searchText,
           },
         })
         .then((res) => res.data),

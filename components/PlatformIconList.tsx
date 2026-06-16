@@ -10,20 +10,26 @@ export const IconMap = {
 } as const;
 
 interface Props {
-  platforms: Platform[];
+  platforms?: Platform[];
 }
 
 const PlatformIconList = ({ platforms }: Props) => {
   return (
     <View style={tw`flex-row gap-1`}>
-      {platforms.map(({ platform }) => (
-        <Ionicons
-          key={platform.id}
-          name={IconMap[platform.slug]}
-          size={18}
-          style={tw`text-gray-500`}
-        />
-      ))}
+      {platforms?.map(({ platform }) => {
+        const iconName = IconMap[platform.slug];
+
+        if (!iconName) return null;
+
+        return (
+          <Ionicons
+            key={platform.id}
+            name={iconName}
+            size={18}
+            style={tw`text-gray-500`}
+          />
+        );
+      })}
     </View>
   );
 };
