@@ -23,14 +23,15 @@ interface FetchGamesResponse {
   results: Game[];
 }
 
-const useGames = () => {
+const useGames = (genreSlug?: string) => {
   return useInfiniteQuery({
-    queryKey: ["games"],
+    queryKey: ["games", genreSlug],
     queryFn: ({ pageParam }) =>
       apiClient
         .get<FetchGamesResponse>("/games", {
           params: {
             page: pageParam,
+            genres: genreSlug,
           },
         })
         .then((res) => res.data),
